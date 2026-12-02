@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Расписание 4x2</title>
 <style>
-
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;min-height:160px;margin:0;padding:0;background:#101827!important;overflow:hidden!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;color:#f8fafc}
-.card{width:100%;height:100%;min-height:160px;border-radius:22px;padding:12px 13px;display:flex;gap:9px;position:relative;overflow:hidden;background:rgba(17,24,39,.94);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 16px rgba(0,0,0,.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.card{width:100%;height:100%;min-height:160px;border-radius:22px;padding:12px 13px;display:flex;gap:9px;position:relative;overflow:hidden;background:#111827;border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 16px rgba(0,0,0,.12)}
 .card:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 42%),radial-gradient(circle at 5% 100%,rgba(56,189,248,.12),transparent 45%);pointer-events:none}
 .left{position:relative;z-index:1;width:54%;height:100%;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
 .top{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -27,20 +27,20 @@ html,body{width:100%;height:100%;min-height:160px;margin:0;padding:0;background:
 .pr{display:flex;align-items:center;gap:5px;min-width:0}.pn{font-size:9.5px;font-weight:550;text-decoration:line-through;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt{font-size:8.5px;text-decoration:line-through;padding-left:19px;color:rgba(226,232,240,.75);font-variant-numeric:tabular-nums}
 .ns{display:flex;flex-direction:column;gap:6px;min-width:0}.nl{font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#bae6fd}
 .ni{display:flex;align-items:flex-start;gap:6px;min-width:0}.nc{color:#bae6fd;margin-top:1px;flex-shrink:0;display:flex}.nm{display:flex;flex-direction:column;min-width:0}.nn{font-size:10px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}.nt{font-size:8.5px;color:rgba(226,232,240,.72);font-variant-numeric:tabular-nums;line-height:1.2}
-
+@media(max-height:170px){.card{padding:9px 10px;gap:7px}.right{padding:6px 7px;gap:5px}.ns{gap:4px}.sj{font-size:12px}.tm{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="card">
   <div class="left">
     <div class="top">
-      <div id="st" class="st"></div>
-      <div class="sr"><div id="ib" class="ib"></div><div id="sj" class="sj"></div></div>
-      <div class="tb"><div id="tm" class="tm"></div><div id="sb" class="sb"></div></div>
+      <div id="st" class="st"><span class="ld"></span><span>РАСПИСАНИЕ</span></div>
+      <div class="sr"><div id="ib" class="ib">◷</div><div id="sj" class="sj">Загружаем расписание…</div></div>
+      <div class="tb"><div id="tm" class="tm">08:00 – 08:40</div><div id="sb" class="sb">Пожалуйста, подождите</div></div>
     </div>
-    <div id="dt" class="dt"></div>
+    <div id="dt" class="dt"><span class="d ac"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span></div>
   </div>
-  <div id="rg" class="right"></div>
+  <div id="rg" class="right"><div class="ns"><div class="nl">СЛЕДУЮЩЕЕ</div><div class="nt">Загрузка данных…</div></div></div>
 </div>
 <script>
 const BELLS=[{"start":"08:00","end":"08:40"},{"start":"09:00","end":"09:40"},{"start":"10:00","end":"10:40"},{"start":"11:00","end":"11:40"},{"start":"12:00","end":"12:40"},{"start":"13:00","end":"13:40"},{"start":"13:50","end":"14:30"},{"start":"14:40","end":"15:20"}];
@@ -84,7 +84,7 @@ function tick(){
       tot=tl.length;dn=ai;ac=ai;lp=ai>0?tl[ai-1]:null;up=tl.slice(ai+1,ai+3);
     }else if(ni!==-1){
       const br=lp!==null;st=br?"ПЕРЕМЕНА":"СЛЕДУЮЩИЙ УРОК";dc=br?"ld br":"";main=tl[ni];
-      sub=main.i+"-й урок · через "+(main.am-m)+" мин";tot=tl.length;dn=ni;up=tl.slice(ni+1,ni+3);
+      sub=main.i+"-й урок · через "+(main.am-m)+" мин;tot=tl.length;dn=ni;up=tl.slice(ni+1,ni+3);
     }else{
       const nx=nextD(day),dw=nx&&nx.o===1?"Завтра":(nx?DS[nx.d]:"");
       st="УРОКИ ОКОНЧЕНЫ";main=nx?nx.l[0]:tl[tl.length-1];sub=nx?dw+" · 1-й урок":"Все уроки завершены";
@@ -110,7 +110,7 @@ function tick(){
   rh+='</div>';
   document.getElementById("rg").innerHTML=rh;
 }
-tick();setInterval(tick,1000);
+try{tick();setInterval(tick,60000)}catch(e){document.getElementById("sb").textContent="Ошибка загрузки расписания"}
 </script>
 </body>
 </html>
