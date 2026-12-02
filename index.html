@@ -2,171 +2,115 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Уроки — Виджет 4x2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Расписание 4x2</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 100vw; height: 100vh; overflow: hidden;
-    background: transparent;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
-    color: #fff;
-    -webkit-font-smoothing: antialiased;
-  }
-  .card {
-    width: 100vw; height: 100vh;
-    border-radius: 26px;
-    padding: 12px;
-    display: flex; gap: 10px;
-    position: relative; overflow: hidden;
-    transition: background 0.45s ease;
-  }
-  .card::before {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0) 52%, rgba(0,0,0,0.22) 100%);
-    pointer-events: none;
-  }
-  .left {
-    position: relative; z-index: 1; width: 54%;
-    display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
-  }
-  .right {
-    position: relative; z-index: 1; width: 46%;
-    background: rgba(255,255,255,0.10);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,0.10);
-    border-radius: 16px; padding: 8px 10px;
-    display: flex; flex-direction: column; justify-content: center; gap: 6px;
-    min-width: 0; overflow: hidden;
-  }
-  .status { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .head-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 34px; }
-  .icon-box {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.10);
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .subj {
-    font-size: 13.5px; font-weight: 700; line-height: 1.18;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .time { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .sub { font-size: 11px; font-weight: 600; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dots { display: flex; align-items: center; gap: 4px; height: 8px; }
-  .dot { height: 5px; width: 5px; border-radius: 99px; background: rgba(255,255,255,0.3); }
-  .dot.done { background: rgba(245,201,107,0.6); }
-  .dot.cur { width: 18px; background: #fff; }
-  .dot.live { width: 18px; background: #f5c96b; }
-  .dot.brk { width: 18px; background: #6ee7b7; }
-  .passed { opacity: 0.55; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-  .passed-row { display: flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500; }
-  .passed-name { text-decoration: line-through; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .passed-time { font-size: 9px; color: rgba(255,255,255,0.55); text-decoration: line-through; padding-left: 15px; font-variant-numeric: tabular-nums; }
-  .r-label { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: rgba(255,255,255,0.6); }
-  .r-item { min-width: 0; line-height: 1.2; }
-  .r-name { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .r-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .r-time { font-size: 9px; color: rgba(255,255,255,0.6); padding-left: 17px; margin-top: 1px; font-variant-numeric: tabular-nums; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:185px;min-height:0;max-height:185px;margin:0;padding:0;background:transparent!important;overflow:hidden!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;color:#f8fafc;text-shadow:0 1px 5px rgba(0,0,0,.24)}
+.card{width:100%;height:185px;border-radius:25px;padding:14px 15px;display:flex;gap:11px;position:relative;overflow:hidden;background:rgba(17,24,39,.58);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.12);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%)}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 42%),radial-gradient(circle at 5% 100%,rgba(56,189,248,.12),transparent 45%);pointer-events:none}
+.left{position:relative;z-index:1;width:54%;height:100%;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.top{display:flex;flex-direction:column;gap:7px;min-width:0}
+.st{font-size:9px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:rgba(226,232,240,.82);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.9);flex-shrink:0}.ld.br{background:#fbbf24;box-shadow:0 0 10px rgba(251,191,36,.9)}
+.sr{display:flex;align-items:center;gap:8px;min-width:0}
+.ib{width:30px;height:30px;border-radius:11px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#bae6fd}
+.sj{font-size:14px;font-weight:750;line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.tb{display:flex;flex-direction:column;gap:3px;margin-top:1px}
+.tm{font-size:22px;font-weight:850;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
+.sb{font-size:10px;font-weight:550;color:rgba(226,232,240,.76);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.dt{display:flex;align-items:center;gap:4px;padding-top:4px}
+.d{height:4px;width:6px;border-radius:999px;background:rgba(255,255,255,.25)}.d.dn{background:rgba(255,255,255,.58)}.d.ac{width:19px;background:#7dd3fc;box-shadow:0 0 9px rgba(125,211,252,.65)}
+.right{position:relative;z-index:1;width:46%;height:100%;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 10px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.ps{padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.15);opacity:.62;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pr{display:flex;align-items:center;gap:5px;min-width:0}.pn{font-size:10px;font-weight:550;text-decoration:line-through;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt{font-size:9px;text-decoration:line-through;padding-left:19px;color:rgba(226,232,240,.75);font-variant-numeric:tabular-nums}
+.ns{display:flex;flex-direction:column;gap:7px;min-width:0}.nl{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(186,230,253,.9)}
+.ni{display:flex;align-items:flex-start;gap:6px;min-width:0}.nc{color:#bae6fd;margin-top:1px;flex-shrink:0;display:flex}.nm{display:flex;flex-direction:column;min-width:0}.nn{font-size:10.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}.nt{font-size:9px;color:rgba(226,232,240,.72);font-variant-numeric:tabular-nums;line-height:1.2}
+
 </style>
 </head>
 <body>
-<div id="card" class="card">
+<div class="card">
   <div class="left">
-    <div>
-      <div id="st" class="status">СЛЕДУЮЩИЙ УРОК</div>
-      <div class="head-row">
-        <div id="ic" class="icon-box"></div>
-        <div id="sb" class="subj"></div>
-      </div>
-      <div id="tm" class="time"></div>
-      <div id="sub" class="sub"></div>
+    <div class="top">
+      <div id="st" class="st"></div>
+      <div class="sr"><div id="ib" class="ib"></div><div id="sj" class="sj"></div></div>
+      <div class="tb"><div id="tm" class="tm"></div><div id="sb" class="sb"></div></div>
     </div>
-    <div id="dt" class="dots"></div>
+    <div id="dt" class="dt"></div>
   </div>
-  <div id="rt" class="right"></div>
+  <div id="rg" class="right"></div>
 </div>
 <script>
-const SCHEDULE = {"0":[],"1":[{"id":"d1_1","subject":"Разговоры о важном","start":"08:00","end":"08:40"},{"id":"d1_2","subject":"Алгебра","start":"09:00","end":"09:40"},{"id":"d1_3","subject":"Физика","start":"10:00","end":"10:40"},{"id":"d1_4","subject":"Английский язык","start":"11:00","end":"11:40"},{"id":"d1_5","subject":"Геометрия","start":"12:00","end":"12:40"},{"id":"d1_6","subject":"Литература","start":"13:00","end":"13:40"},{"id":"d1_7","subject":"География","start":"13:50","end":"14:30"}],"2":[{"id":"d2_1","subject":"Химия","start":"08:00","end":"08:40"},{"id":"d2_2","subject":"Русский язык","start":"09:00","end":"09:40"},{"id":"d2_3","subject":"Вероятность и статистика","start":"10:00","end":"10:40"},{"id":"d2_4","subject":"Обществознание","start":"11:00","end":"11:40"},{"id":"d2_5","subject":"Литература","start":"12:00","end":"12:40"},{"id":"d2_6","subject":"География","start":"13:00","end":"13:40"},{"id":"d2_7","subject":"Физкультура","start":"13:50","end":"14:30"},{"id":"d2_8","subject":"Физика","start":"14:40","end":"15:20"}],"3":[{"id":"d3_1","subject":"Информатика","start":"08:00","end":"08:40"},{"id":"d3_2","subject":"Английский язык","start":"09:00","end":"09:40"},{"id":"d3_3","subject":"Труд","start":"10:00","end":"10:40"},{"id":"d3_4","subject":"Алгебра","start":"11:00","end":"11:40"},{"id":"d3_5","subject":"История","start":"12:00","end":"12:40"},{"id":"d3_6","subject":"ОБЖ","start":"13:00","end":"13:40"},{"id":"d3_7","subject":"Французский язык","start":"13:50","end":"14:30"}],"4":[{"id":"d4_1","subject":"Физика","start":"08:00","end":"08:40"},{"id":"d4_2","subject":"Химия","start":"09:00","end":"09:40"},{"id":"d4_3","subject":"Биология","start":"10:00","end":"10:40"},{"id":"d4_4","subject":"Русский язык","start":"11:00","end":"11:40"},{"id":"d4_5","subject":"История","start":"12:00","end":"12:40"},{"id":"d4_6","subject":"Английский язык","start":"13:00","end":"13:40"}],"5":[{"id":"d5_1","subject":"Алгебра","start":"08:00","end":"08:40"},{"id":"d5_2","subject":"Биология","start":"09:00","end":"09:40"},{"id":"d5_3","subject":"Физкультура","start":"10:00","end":"10:40"},{"id":"d5_4","subject":"Геометрия","start":"11:00","end":"11:40"},{"id":"d5_5","subject":"Русский язык","start":"12:00","end":"12:40"},{"id":"d5_6","subject":"Литература","start":"13:00","end":"13:40"}],"6":[]};
-const ICONS = {"chat":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","math":"<line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"2.5\"/>","geom":"<polygon points=\"12 3 21 19 3 19 12 3\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"19\"/>","stats":"<line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"/><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"/><line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"/>","physics":"<circle cx=\"12\" cy=\"12\" r=\"2.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"3.8\" transform=\"rotate(35 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"3.8\" transform=\"rotate(-35 12 12)\"/>","lang":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><path d=\"M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>","book":"<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/>","geo":"<polygon points=\"1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"18\"/><line x1=\"16\" y1=\"6\" x2=\"16\" y2=\"22\"/>","chem":"<path d=\"M9 3h6\"/><path d=\"M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3\"/>","pen":"<path d=\"M12 19l7-7 3 3-7 7-3-3z\"/><path d=\"M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z\"/>","society":"<line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"/><path d=\"M5 7h14\"/><path d=\"M5 7l-2 6h4l-2-6z\"/><path d=\"M19 7l-2 6h4l-2-6z\"/>","sport":"<polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/>","code":"<polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/>","tool":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>","history":"<path d=\"M3 21h18\"/><path d=\"M5 21V7l7-4 7 4v14\"/><path d=\"M9 21v-8h6v8\"/>","shield":"<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/>","bio":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","calendar":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/>"};
-const THEMES = [{"keys":["разговор"],"colors":["#1b2a3d","#2d455e"],"icon":"chat"},{"keys":["алгебр","математик"],"colors":["#152538","#244163"],"icon":"math"},{"keys":["геометр"],"colors":["#19233d","#2e3c6b"],"icon":"geom"},{"keys":["вероятност","статистик"],"colors":["#1d1f3a","#353566"],"icon":"stats"},{"keys":["физик"],"colors":["#13273a","#1e4463"],"icon":"physics"},{"keys":["английск"],"colors":["#281c3b","#452b5e"],"icon":"lang"},{"keys":["француз"],"colors":["#201f3d","#3a3466"],"icon":"lang"},{"keys":["литератур"],"colors":["#2d1c33","#4d2c54"],"icon":"book"},{"keys":["географ"],"colors":["#152e27","#234d42"],"icon":"geo"},{"keys":["хими"],"colors":["#142c33","#1f4b57"],"icon":"chem"},{"keys":["русск"],"colors":["#361d24","#572c38"],"icon":"pen"},{"keys":["обществ"],"colors":["#2e241b","#4d3b2b"],"icon":"society"},{"keys":["физкульт","физр"],"colors":["#17302c","#24524a"],"icon":"sport"},{"keys":["информатик"],"colors":["#162636","#283f54"],"icon":"code"},{"keys":["труд","технолог"],"colors":["#2b261c","#473e2b"],"icon":"tool"},{"keys":["истор"],"colors":["#30211a","#4f3528"],"icon":"history"},{"keys":["обж","безопасн"],"colors":["#2e2219","#4f3825"],"icon":"shield"},{"keys":["биолог"],"colors":["#183022","#285239"],"icon":"bio"}];
-const DEF = { colors: ['#1c2833', '#313d4a'], icon: 'calendar' };
-const DAYS_SHORT = {1:'Пн',2:'Вт',3:'Ср',4:'Чт',5:'Пт',6:'Сб',0:'Вс'};
-const DAYS_FULL = {1:'Понедельник',2:'Вторник',3:'Среда',4:'Четверг',5:'Пятница',6:'Суббота',0:'Воскресенье'};
-const CHECK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg>';
-const svg = (k, s) => '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">'+(ICONS[k]||ICONS.calendar)+'</svg>';
-const toMin = t => { const p = t.split(':').map(Number); return p[0]*60+p[1]; };
-const fmt = t => { const p = t.split(':'); return parseInt(p[0],10)+':'+p[1]; };
-const dur = m => { const x = Math.max(1, Math.ceil(m)); if (x < 60) return x+' мин'; const h = Math.floor(x/60), r = x%60; return r ? h+' ч '+r+' мин' : h+' ч'; };
-const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const getTheme = s => THEMES.find(x => x.keys.some(k => (s||'').toLowerCase().includes(k))) || DEF;
-const getDay = d => [...(SCHEDULE[d]||[])].sort((a,b) => toMin(a.start)-toMin(b.start));
-function nextDay(from) {
-  for (let o=1; o<=7; o++) {
-    const d = (from+o)%7, l = getDay(d);
-    if (l.length) return { day: d, lessons: l, offset: o };
-  }
-  return null;
+const BELLS=[{"start":"08:00","end":"08:40"},{"start":"09:00","end":"09:40"},{"start":"10:00","end":"10:40"},{"start":"11:00","end":"11:40"},{"start":"12:00","end":"12:40"},{"start":"13:00","end":"13:40"},{"start":"13:50","end":"14:30"},{"start":"14:40","end":"15:20"}];
+const SCHED={"0":[],"1":["Разговоры о важном","Алгебра","Физика","Английский язык","Геометрия","Литература","География"],"2":["Химия","Русский язык","Вероятность и статистика","Обществознание","Литература","География","Физкультура","Физика"],"3":["Информатика","Английский язык","Труд","Алгебра","История","ОБЖ","Французский язык"],"4":["Физика","Химия","Биология","Русский язык","История","Английский язык"],"5":["Алгебра","Биология","Физкультура","Геометрия","Русский язык","Литература"],"6":[]};
+const DS={1:"Пн",2:"Вт",3:"Ср",4:"Чт",5:"Пт",6:"Сб",0:"Вс"};
+const CHK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg>';
+function toM(t){const p=t.split(":").map(Number);return p[0]*60+p[1]}
+function fb(t){return t.replace(/^0/,"")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function ico(n,sz){
+  const s=(n||"").toLowerCase(),b='width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  if(s.includes("физик"))return '<svg '+b+'><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-35 12 12)"/></svg>';
+  if(s.includes("хим"))return '<svg '+b+'><path d="M9 3h6"/><path d="M10 3v6.5L5 19a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9.5V3"/></svg>';
+  if(s.includes("биолог"))return '<svg '+b+'><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>';
+  if(s.includes("алгебр")||s.includes("вероятн")||s.includes("матем"))return '<svg '+b+'><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg>';
+  if(s.includes("геометр"))return '<svg '+b+'><polygon points="12 3 21 19 3 19 12 3"/><line x1="12" y1="3" x2="12" y2="19"/></svg>';
+  if(s.includes("информ"))return '<svg '+b+'><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+  if(s.includes("англ")||s.includes("франц")||s.includes("язык"))return '<svg '+b+'><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>';
+  if(s.includes("географ"))return '<svg '+b+'><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>';
+  if(s.includes("истор")||s.includes("обществ"))return '<svg '+b+'><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><polygon points="12 3 2 9 22 9 12 3"/></svg>';
+  if(s.includes("физк"))return '<svg '+b+'><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9v6"/><path d="M20 9v6"/><line x1="12" y1="6.5" x2="12" y2="17.5"/></svg>';
+  if(s.includes("обж"))return '<svg '+b+'><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+  if(s.includes("труд"))return '<svg '+b+'><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+  if(s.includes("разговор"))return '<svg '+b+'><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+  return '<svg '+b+'><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
 }
-function render() {
-  const now = new Date(), curD = now.getDay();
-  const nowM = now.getHours()*60 + now.getMinutes() + now.getSeconds()/60;
-  const today = getDay(curD);
-  const isWknd = (curD === 0 || curD === 6) && !today.length;
-  let mode = 'empty', list = today, tDay = curD, focus = -1, off = 0, lp = null;
-  if (today.length) {
-    let act = -1, nxt = -1, ps = -1;
-    today.forEach((l,i) => {
-      const s = toMin(l.start), e = toMin(l.end);
-      if (nowM >= e) ps = i;
-      else if (nowM >= s && nowM < e) act = i;
-      else if (nowM < s && nxt === -1) nxt = i;
-    });
-    if (act !== -1) { mode = 'live'; focus = act; if (ps !== -1) lp = today[ps]; }
-    else if (nxt !== -1) { focus = nxt; if (ps !== -1) { mode = 'break'; lp = today[ps]; } else mode = 'before'; }
-    else {
-      mode = 'finished'; lp = today[today.length-1];
-      const ni = nextDay(curD);
-      if (ni) { tDay = ni.day; list = ni.lessons; off = ni.offset; focus = 0; }
+function getL(d){return (SCHED[d]||[]).slice(0,BELLS.length).map((s,i)=>({i:i+1,s,a:BELLS[i].start,b:BELLS[i].end,am:toM(BELLS[i].start),bm:toM(BELLS[i].end)}))}
+function nextD(d){for(let o=1;o<=7;o++){const nd=(d+o)%7,l=getL(nd);if(l.length)return{d:nd,o,l}}return null}
+function tick(){
+  const n=new Date(),day=n.getDay(),m=n.getHours()*60+n.getMinutes(),tl=getL(day);
+  let st="",dc="",main,sub="",tot=5,dn=0,ac=-1,lp=null,nl="ДАЛЬШЕ",up=[];
+  if(tl.length){
+    let ai=-1,ni=-1;
+    for(let i=0;i<tl.length;i++){
+      if(m>=tl[i].am&&m<tl[i].bm){ai=i;break}
+      if(m>=tl[i].bm)lp=tl[i];
+      if(m<tl[i].am&&ni===-1)ni=i;
     }
-  } else {
-    const ni = nextDay(curD);
-    if (ni) { mode = isWknd ? 'weekend' : 'finished'; tDay = ni.day; list = ni.lessons; off = ni.offset; focus = 0; }
+    if(ai!==-1){
+      st="СЕЙЧАС ИДЁТ";dc="ld";main=tl[ai];sub=main.i+"-й урок · осталось "+(main.bm-m)+" мин";
+      tot=tl.length;dn=ai;ac=ai;lp=ai>0?tl[ai-1]:null;up=tl.slice(ai+1,ai+3);
+    }else if(ni!==-1){
+      const br=lp!==null;st=br?"ПЕРЕМЕНА":"СЛЕДУЮЩИЙ УРОК";dc=br?"ld br":"";main=tl[ni];
+      sub=main.i+"-й урок · через "+(main.am-m)+" мин";tot=tl.length;dn=ni;up=tl.slice(ni+1,ni+3);
+    }else{
+      const nx=nextD(day),dw=nx&&nx.o===1?"Завтра":(nx?DS[nx.d]:"");
+      st="УРОКИ ОКОНЧЕНЫ";main=nx?nx.l[0]:tl[tl.length-1];sub=nx?dw+" · 1-й урок":"Все уроки завершены";
+      tot=tl.length;dn=tl.length;lp=tl[tl.length-1];nl=nx?"ДАЛЬШЕ ("+DS[nx.d].toUpperCase()+")":"ДАЛЬШЕ";up=nx?nx.l.slice(1,3):[];
+    }
+  }else{
+    const nx=nextD(day),dw=nx&&nx.o===1?"Завтра":(nx?DS[nx.d]:"");
+    st=(day===0||day===6)?"ВЫХОДНЫЕ":"НЕТ УРОКОВ";main=nx?nx.l[0]:{s:"Нет уроков",a:"08:00",b:"08:40",i:1};
+    sub=nx?dw+" · 1-й урок":"Свободный день";tot=nx?nx.l.length:5;nl=nx?"ДАЛЬШЕ ("+DS[nx.d].toUpperCase()+")":"ДАЛЬШЕ";up=nx?nx.l.slice(1,3):[];
   }
-  if (mode === 'empty' || focus === -1) return;
-  const cur = list[focus], th = getTheme(cur.subject);
-  document.getElementById('card').style.background = 'linear-gradient(135deg,'+th.colors[0]+','+th.colors[1]+')';
-  const st = document.getElementById('st'), sub = document.getElementById('sub');
-  if (mode === 'live') { st.textContent = 'СЕЙЧАС ИДЁТ'; st.style.color = '#f5c96b'; sub.textContent = 'Осталось '+dur(toMin(cur.end)-nowM); sub.style.color = '#f5c96b'; }
-  else if (mode === 'break') { st.textContent = 'ПЕРЕМЕНА'; st.style.color = '#6ee7b7'; sub.textContent = 'Через '+dur(toMin(cur.start)-nowM); sub.style.color = '#6ee7b7'; }
-  else if (mode === 'before') { st.textContent = 'СЛЕДУЮЩИЙ УРОК'; st.style.color = 'rgba(255,255,255,0.7)'; sub.textContent = 'Через '+dur(toMin(cur.start)-nowM); sub.style.color = '#f5c96b'; }
-  else if (mode === 'weekend') { st.textContent = 'ВЫХОДНОЙ'; st.style.color = '#93c5fd'; sub.textContent = DAYS_FULL[tDay]+', 1-й урок'; sub.style.color = 'rgba(255,255,255,0.8)'; }
-  else { st.textContent = 'УРОКИ ОКОНЧЕНЫ'; st.style.color = 'rgba(255,255,255,0.7)'; sub.textContent = (off===1?'Завтра':DAYS_FULL[tDay])+' · 1-й урок'; sub.style.color = 'rgba(255,255,255,0.8)'; }
-  document.getElementById('ic').innerHTML = svg(th.icon, 18);
-  document.getElementById('sb').textContent = cur.subject;
-  document.getElementById('tm').textContent = fmt(cur.start)+' – '+fmt(cur.end);
-  document.getElementById('dt').innerHTML = list.map((_,i) => {
-    const done = (mode==='live'||mode==='break'||mode==='before') && i<focus;
-    const c = i===focus ? (mode==='live'?'live':(mode==='break'?'brk':'cur')) : (done?'done':'');
-    return '<span class="dot '+c+'"></span>';
-  }).join('');
-  let rh = '';
-  const showLp = lp && (mode==='live'||mode==='break'||mode==='finished');
-  if (showLp) {
-    rh += '<div class="passed"><div class="passed-row">'+CHECK+'<span class="passed-name">'+esc(lp.subject)+'</span></div><div class="passed-time">'+fmt(lp.start)+' – '+fmt(lp.end)+'</div></div>';
-  }
-  const up = list.slice(focus+1);
-  if (up.length) {
-    rh += '<div class="r-label">'+((mode==='weekend'||mode==='finished')?'ДАЛЬШЕ ('+DAYS_SHORT[tDay].toUpperCase()+')':'ДАЛЬШЕ')+'</div>';
-    up.slice(0, showLp ? 2 : 3).forEach(x => {
-      const xt = getTheme(x.subject);
-      rh += '<div class="r-item"><div class="r-name">'+svg(xt.icon, 11)+'<span>'+esc(x.subject)+'</span></div><div class="r-time">'+fmt(x.start)+' – '+fmt(x.end)+'</div></div>';
-    });
-  } else {
-    rh += '<div style="font-size:10.5px;color:rgba(255,255,255,0.75)">Последний урок на сегодня</div>';
-  }
-  document.getElementById('rt').innerHTML = rh;
+  document.getElementById("st").innerHTML=(dc?'<span class="'+dc+'"></span>':"")+"<span>"+esc(st)+"</span>";
+  document.getElementById("ib").innerHTML=ico(main.s,16);
+  document.getElementById("sj").textContent=main.s;
+  document.getElementById("tm").textContent=fb(main.a)+" – "+fb(main.b);
+  document.getElementById("sb").textContent=sub;
+  let dh="";for(let i=0;i<tot;i++){dh+='<span class="d'+(i===ac?" ac":(i<dn?" dn":""))+'"></span>'}
+  document.getElementById("dt").innerHTML=dh;
+  let rh="";
+  if(lp){rh+='<div class="ps"><div class="pr">'+CHK+'<span class="pn">'+esc(lp.s)+'</span></div><div class="pt">'+fb(lp.a)+' – '+fb(lp.b)+'</div></div>'}
+  rh+='<div class="ns"><div class="nl">'+esc(nl)+'</div>';
+  if(up.length){up.forEach(x=>{rh+='<div class="ni"><span class="nc">'+ico(x.s,14)+'</span><div class="nm"><span class="nn">'+esc(x.s)+'</span><span class="nt">'+fb(x.a)+' – '+fb(x.b)+'</span></div></div>'})}
+  else{rh+='<div class="nt">На сегодня всё</div>'}
+  rh+='</div>';
+  document.getElementById("rg").innerHTML=rh;
 }
-render(); setInterval(render, 1000);
+tick();setInterval(tick,1000);
 </script>
 </body>
 </html>
