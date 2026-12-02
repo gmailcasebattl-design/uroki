@@ -84,7 +84,7 @@ function tick(){
       tot=tl.length;dn=ai;ac=ai;lp=ai>0?tl[ai-1]:null;up=tl.slice(ai+1,ai+3);
     }else if(ni!==-1){
       const br=lp!==null;st=br?"ПЕРЕМЕНА":"СЛЕДУЮЩИЙ УРОК";dc=br?"ld br":"";main=tl[ni];
-      sub=main.i+"-й урок · через "+(main.am-m)+" мин;tot=tl.length;dn=ni;up=tl.slice(ni+1,ni+3);
+      sub=main.i+"-й урок · через "+(main.am-m)+" мин";tot=tl.length;dn=ni;up=tl.slice(ni+1,ni+3);
     }else{
       const nx=nextD(day),dw=nx&&nx.o===1?"Завтра":(nx?DS[nx.d]:"");
       st="УРОКИ ОКОНЧЕНЫ";main=nx?nx.l[0]:tl[tl.length-1];sub=nx?dw+" · 1-й урок":"Все уроки завершены";
